@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valmont Estates | Where Prestige Finds Its Address</title>
+  <meta name="description" content="Valmont Estates - Exclusive luxury real estate agency offering ultra-premium properties and bespoke services worldwide." />
+  <meta name="keywords" content="Luxury Real Estate, Valmont Estates, Exclusive Properties, Ultra-Premium Homes, Private Consultation" />
+  <meta name="author" content="Valmont Estates" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Valmont Estates | Where Prestige Finds Its Address" />
+  <meta property="og:description" content="Explore ultra-premium luxury estates with Valmont Estates. Exclusive properties, private consultations, and bespoke service." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://valmontestates.example.com" />
+  <meta property="og:image" content="https://cdn.pixabay.com/photo/2016/11/29/03/53/architecture-1867187_1280.jpg" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind config for brand colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#2C2C2C',
+            champagne: '#D4AF37',
+            ivory: '#FFF9F4',
+          },
+          fontFamily: {
+            serifChampagne: ['"Playfair Display"', 'serif'],
+            sansLuxury: ['"Montserrat"', 'sans-serif'],
+          },
+          keyframes: {
+            ripple: {
+              '0%': { transform: 'scale(0)', opacity: '0.5' },
+              '100%': { transform: 'scale(4)', opacity: '0' },
+            },
+            fadeInSlow: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            parallaxScroll: {
+              '0%': { transform: 'translateY(0)' },
+              '100%': { transform: 'translateY(-20px)' },
+            },
+          },
+          animation: {
+            ripple: 'ripple 0.6s linear',
+            fadeInSlow: 'fadeInSlow 3s ease-in forwards',
+            parallaxScroll: 'parallaxScroll 10s linear infinite alternate',
+          },
+        },
+      },
+    }
+  </script>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat&display=swap" rel="stylesheet" />
+  <style>
+    /* Ripple effect container */
+    .ripple-container {
+      position: relative;
+      overflow: hidden;
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background-color: rgba(212, 175, 55, 0.4);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+      transform-origin: center;
+    }
+    /* Dark mode styles */
+    [data-theme="dark"] {
+      --bg-color: #2C2C2C;
+      --text-color: #FFF9F4;
+      --accent-color: #D4AF37;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+    [data-theme="dark"] a,
+    [data-theme="dark"] button {
+      color: var(--accent-color);
+    }
+    /* Hover colorize for grayscale images */
+    .grayscale-hover {
+      filter: grayscale(100%);
+      transition: filter 0.3s ease;
+    }
+    .grayscale-hover:hover,
+    .grayscale-hover:focus {
+      filter: grayscale(0%);
+    }
+    /* Modal backdrop */
+    .modal-backdrop {
+      background-color: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+    }
+    /* Scrollbar hide */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sansLuxury selection:bg-champagne selection:text-charcoal transition-colors duration-500">
+
+  <!-- Dark Mode Toggle -->
+  <button id="darkModeToggle" aria-label="Toggle Dark Mode"
+    class="fixed top-4 right-4 z-50 bg-champagne text-charcoal p-2 rounded-full shadow-lg hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-champagne transition"
+    title="Toggle Dark Mode">
+    🌙
+  </button>
+
+  <!-- 1. Hero Section -->
+  <section id="hero" class="relative h-screen w-full overflow-hidden bg-charcoal text-ivory flex flex-col items-center justify-center px-6 text-center">
+    <img src="https://cdn.pixabay.com/photo/2016/11/29/03/53/architecture-1867187_1280.jpg" alt="Twilight mansion exterior" class="absolute inset-0 w-full h-full object-cover opacity-0 animate-fadeInSlow" />
+    <div class="absolute inset-0 bg-charcoal bg-opacity-60 mix-blend-multiply"></div>
+    <h1 class="relative z-10 text-5xl md:text-7xl font-serifChampagne font-semibold tracking-wide text-champagne drop-shadow-lg select-none max-w-4xl">
+      Where Prestige Finds Its Address
+    </h1>
+    <button id="explorePortfolioBtn" class="relative z-10 mt-12 ripple-container inline-block bg-champagne text-charcoal font-semibold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-champagne transition overflow-hidden max-w-max mx-auto">
+      Explore Our Portfolio
+    </button>
+  </section>
+
+  <!-- 2. About Us -->
+  <section id="aboutUs" class="py-16 bg-ivory max-w-5xl mx-auto px-6 text-charcoal text-center">
+    <h2 class="text-4xl font-serifChampagne mb-6 select-none">About Valmont Estates</h2>
+    <p class="max-w-3xl mx-auto text-lg leading-relaxed mb-8">
+      Valmont Estates is the epitome of luxury real estate, specializing in exclusive ultra-premium properties worldwide. Our dedicated team offers bespoke services tailored to discerning clients seeking prestige and privacy.
+    </p>
+    <!-- Optional subtle graphic -->
+    <svg class="mx-auto w-24 h-24 text-champagne opacity-30" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 64 64" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" stroke-dasharray="4 8" />
+      <path d="M32 12v40M12 32h40" stroke-linecap="round" />
+    </svg>
+  </section>
+
+  <!-- 3. Interiors / Property Highlights -->
+  <section id="interiors" class="py-16 bg-ivory max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-serifChampagne text-charcoal mb-8 text-center select-none">Property Highlights</h2>
+    <div class="flex justify-center gap-6 flex-wrap max-w-4xl mx-auto" role="list" aria-label="Property highlight thumbnails">
+      <!-- Thumbnails -->
+      <button class="thumbnail relative w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden shadow-lg grayscale-hover focus:outline-none focus:ring-4 focus:ring-champagne" aria-label="View property highlight 1" data-index="0" type="button">
+        <img src="https://i.postimg.cc/PxzHYxZ3/download-12.jpg" alt="Luxury interior 1" class="w-full h-full object-cover" />
+      </button>
+      <button class="thumbnail relative w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden shadow-lg grayscale-hover focus:outline-none focus:ring-4 focus:ring-champagne" aria-label="View property highlight 2" data-index="1" type="button">
+        <img src="https://i.postimg.cc/5tdDgJfZ/download-13.jpg" alt="Luxury interior 2" class="w-full h-full object-cover" />
+      </button>
+      <button class="thumbnail relative w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden shadow-lg grayscale-hover focus:outline-none focus:ring-4 focus:ring-champagne" aria-label="View property highlight 3" data-index="2" type="button">
+        <img src="https://i.postimg.cc/NjTz5nRb/download-14.jpg" alt="Luxury interior 3" class="w-full h-full object-cover" />
+      </button>
+      <button class="thumbnail relative w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden shadow-lg grayscale-hover focus:outline-none focus:ring-4 focus:ring-champagne" aria-label="View property highlight 4" data-index="3" type="button">
+        <img src="https://i.postimg.cc/d1WWbcKQ/download-15.jpg" alt="Luxury interior 4" class="w-full h-full object-cover" />
+      </button>
+    </div>
+  </section>
+
+  <!-- Modal Gallery -->
+  <div id="galleryModal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity z-50" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" aria-describedby="galleryDesc">
+    <div class="bg-ivory rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-xl relative">
+      <button id="galleryCloseBtn" aria-label="Close Gallery" class="absolute top-4 right-4 text-charcoal hover:text-champagne text-3xl font-bold focus:outline-none">&times;</button>
+      <div class="p-6">
+        <h3 id="galleryTitle" class="text-2xl font-serifChampagne mb-4 text-charcoal"></h3>
+        <img id="galleryImage" src="" alt="" class="w-full rounded-lg shadow-lg mb-4 object-cover max-h-[60vh]" />
+        <p id="galleryDesc" class="text-charcoal mb-4"></p>
+        <!-- Optional video or floor plan placeholder -->
+        <div id="galleryExtra" class="w-full aspect-video rounded-lg overflow-hidden shadow-lg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Meet the Team / Editorial Agents -->
+  <section id="meetTheTeam" class="py-16 bg-charcoal text-ivory max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl font-serifChampagne mb-12 text-center select-none">Meet the Team</h2>
+    <div class="space-y-12 max-w-4xl mx-auto">
+      <!-- Female Agent -->
+      <article class="flex flex-col md:flex-row items-center gap-8">
+        <img src="https://i.postimg.cc/BvBDLZjN/download-11.jpg" alt="Isabella Fontaine, Luxury Real Estate Agent" class="w-48 h-48 object-cover rounded-lg grayscale-hover shadow-lg" />
+        <div>
+          <h3 class="text-2xl font-serifChampagne mb-2">Isabella Fontaine</h3>
+          <p class="mb-4 max-w-xl leading-relaxed">
+            Fluent in English, French, and Italian, Isabella has brokered over $600M in luxury deals across Monaco and the French Riviera. Trusted by high-net-worth clients, she combines discretion with unparalleled market insight.
+          </p>
+          <div class="flex gap-4">
+            <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="bg-champagne text-charcoal px-4 py-2 rounded-md shadow hover:bg-yellow-400 transition focus:outline-none focus:ring-2 focus:ring-champagne" aria-label="Connect with Isabella on WhatsApp">WhatsApp</a>
+            <a href="https://calendly.com/isabella-fontaine" target="_blank" rel="noopener" class="bg-champagne text-charcoal px-4 py-2 rounded-md shadow hover:bg-yellow-400 transition focus:outline-none focus:ring-2 focus:ring-champagne" aria-label="Book a meeting with Isabella on Calendly">Connect with Me</a>
+          </div>
+        </div>
+      </article>
+      <!-- Male Agent -->
+      <article class="flex flex-col md:flex-row items-center gap-8">
+        <img src="https://i.postimg.cc/k4xJswry/Professional-Men-Headshot-Poses.jpg" alt="Julian Moreau, Luxury Real Estate Agent" class="w-48 h-48 object-cover rounded-lg grayscale-hover shadow-lg" />
+        <div>
+          <h3 class="text-2xl font-serifChampagne mb-2">Julian Moreau</h3>
+          <p class="mb-4 max-w-xl leading-relaxed">
+            Multilingual in English, Arabic, and Spanish, Julian specializes in ultra-premium properties in Dubai and Beverly Hills. His portfolio includes landmark estates and private villas for elite clientele worldwide.
+          </p>
+          <div class="flex gap-4">
+            <a href="https://wa.me/0987654321" target="_blank" rel="noopener" class="bg-champagne text-charcoal px-4 py-2 rounded-md shadow hover:bg-yellow-400 transition focus:outline-none focus:ring-2 focus:ring-champagne" aria-label="Connect with Julian on WhatsApp">WhatsApp</a>
+            <a href="https://calendly.com/julian-moreau" target="_blank" rel="noopener" class="bg-champagne text-charcoal px-4 py-2 rounded-md shadow hover:bg-yellow-400 transition focus:outline-none focus:ring-2 focus:ring-champagne" aria-label="Book a meeting with Julian on Calendly">Connect with Me</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Contact & Socials -->
+  <section id="contact" class="py-16 bg-ivory max-w-4xl mx-auto px-6 text-charcoal">
+    <h2 class="text-4xl font-serifChampagne mb-8 text-center select-none">Contact Us</h2>
+    <form id="contactForm" class="space-y-6 max-w-xl mx-auto" aria-label="Contact form">
+      <div>
+        <label for="name" class="block mb-2 font-semibold">Name</label>
+        <input type="text" id="name" name="name" required class="w-full border border-charcoal rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-champagne" />
+      </div>
+      <div>
+        <label for="email" class="block mb-2 font-semibold">Email</label>
+        <input type="email" id="email" name="email" required class="w-full border border-charcoal rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-champagne" />
+      </div>
+      <div>
+        <label for="message" class="block mb-2 font-semibold">Message</label>
+        <textarea id="message" name="message" rows="4" required class="w-full border border-charcoal rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-champagne"></textarea>
+      </div>
+      <div class="flex justify-center gap-6">
+        <button type="submit" class="bg-champagne text-charcoal px-8 py-3 rounded-full shadow hover:bg-yellow-400 focus:outline-none focus:ring-4 focus:ring-champagne transition">
+          Send Message
+        </button>
+        <button id="bookConsultationBtn" type="button" class="bg-charcoal text-champagne px-8 py-3 rounded-full shadow hover:bg-gray-800 focus:outline-none focus:ring-4 focus:ring-champagne transition">
+          Book Private Consultation
+        </button>
+      </div>
+    </form>
+    <!-- Social Media Icons -->
+    <div class="flex justify-center gap-8 mt-12 text-charcoal">
+      <a href="https://instagram.com/valmontestates" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-champagne transition text-3xl">
+        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" class="w-8 h-8"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zm8.75 2.25a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/></svg>
+      </a>
+      <a href="https://facebook.com/valmontestates" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-champagne transition text-3xl">
+        <svg fill="
